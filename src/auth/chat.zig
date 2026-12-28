@@ -314,7 +314,7 @@ pub fn chatMain(allocator: mem.Allocator) !void {
     defer allocator.free(text);
 
     // Print separator and response
-    const sep = "─" ** 30;
+    const sep = "──────────────────────────────";
     std.log.info("{s}\n", .{sep});
     std.log.info("{s}\n", .{text});
     std.log.info("{s}\n\n", .{sep});
@@ -335,7 +335,7 @@ fn chatRepl(allocator: mem.Allocator, model_name: []const u8) !void {
     defer allocator.free(stdin_buf);
     var stdin_reader = std.fs.File.stdin().reader(stdin_buf);
     const stdin = &stdin_reader.interface;
-    const sep = "─" ** 30;
+    const sep = "──────────────────────────────";
 
     while (true) {
         std.log.info("you> ", .{});

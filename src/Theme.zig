@@ -10,6 +10,7 @@ pub const Mode = enum(u8) {
 pub const ThemeTokens = enum(u8) {
     none,
     text,
+    text_color,
     background,
     tint,
     disabled,
@@ -33,6 +34,8 @@ pub const ThemeTokens = enum(u8) {
 
 pub const Colors = struct {
     text: Color,
+    /// The name Opaque UI's focus ring looks up.
+    text_color: Color,
     background: Color,
     tint: Color,
     disabled: Color,
@@ -58,6 +61,7 @@ pub const Colors = struct {
 
 pub const Light = Colors{
     .text = .black,
+    .text_color = .black,
     .background = .white,
     .tint = .hex("#002bff"),
     .danger = .hex("#FF0000"),
@@ -84,6 +88,7 @@ pub const Light = Colors{
 
 pub const Dark = Colors{
     .text = .hex("#EAEAEA"),
+    .text_color = .hex("#EAEAEA"),
     .background = .hex("#0F0F0F"),
     .danger = .hex("#FF0000"),
     .tint = .hex("#FFF200"),

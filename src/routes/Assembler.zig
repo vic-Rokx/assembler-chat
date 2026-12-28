@@ -138,14 +138,14 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
 
 const initial_word: usize = 0;
 var current_word: usize = initial_word;
-var is_spinning: [MAX_LEN]bool = [_]bool{false} ** MAX_LEN;
-var spin_ticks: [MAX_LEN]u32 = [_]u32{0} ** MAX_LEN;
-var target_ticks: [MAX_LEN]u32 = [_]u32{0} ** MAX_LEN;
+var is_spinning: [MAX_LEN]bool = @splat(false);
+var spin_ticks: [MAX_LEN]u32 = @splat(0);
+var target_ticks: [MAX_LEN]u32 = @splat(0);
 var active_flip: bool = false;
 var display_len: usize = words[initial_word].len;
 
 var display: [MAX_LEN]u8 = blk: {
-    var buf: [MAX_LEN]u8 = [_]u8{' '} ** MAX_LEN;
+    var buf: [MAX_LEN]u8 = @splat(' ');
     const word = words[initial_word];
     const offset = (MAX_LEN - word.len) / 2;
     for (0..word.len) |i| {

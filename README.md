@@ -43,7 +43,7 @@ server is [assembler-backend](https://github.com/vic-Rokx/assembler-backend).
 
 ## Build and run
 
-Zig 0.16.0. Every dependency is pinned in `build.zig.zon`, so a clone
+Zig 0.17.0. Every dependency is pinned in `build.zig.zon`, so a clone
 builds on its own.
 
 ```sh
